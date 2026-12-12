@@ -1,0 +1,410 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<workbook original-version="18.1" source-platform="win" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences />
+  <datasources>
+    <datasource caption="stop_hour" inline="true" name="federated.stop_hour" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="data" name="textscan.stop_hour">
+            <connection class="textscan" directory="data" filename="stop_hour.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.stop_hour" name="stop_hour.csv" table="[stop_hour#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="route" ordinal="0" />
+            <column datatype="string" name="direction" ordinal="1" />
+            <column datatype="integer" name="stop_seq" ordinal="2" />
+            <column datatype="string" name="stop_id" ordinal="3" />
+            <column datatype="real" name="lat" ordinal="4" />
+            <column datatype="real" name="lon" ordinal="5" />
+            <column datatype="integer" name="hour" ordinal="6" />
+            <column datatype="string" name="band" ordinal="7" />
+            <column datatype="string" name="freq_class" ordinal="8" />
+            <column datatype="integer" name="n_headways" ordinal="9" />
+            <column datatype="integer" name="n_sched_headways" ordinal="10" />
+            <column datatype="real" name="sum_h_sched" ordinal="11" />
+            <column datatype="real" name="sum_h_sched_sq" ordinal="12" />
+            <column datatype="real" name="sum_h_obs" ordinal="13" />
+            <column datatype="real" name="sum_h_obs_sq" ordinal="14" />
+            <column datatype="real" name="coverage" ordinal="15" />
+            <column datatype="integer" name="n_bunched" ordinal="16" />
+            <column datatype="integer" name="n_gapped" ordinal="17" />
+            <column datatype="integer" name="otp_n" ordinal="18" />
+            <column datatype="integer" name="otp_on_time" ordinal="19" />
+            <column datatype="integer" name="otp_early" ordinal="20" />
+            <column datatype="integer" name="otp_late" ordinal="21" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[route]" role="dimension" type="nominal" />
+      <column datatype="string" name="[direction]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[stop_seq]" role="measure" type="quantitative" />
+      <column datatype="string" name="[stop_id]" role="dimension" type="nominal" />
+      <column datatype="real" name="[lat]" role="measure" semantic-role="[Geographical].[Latitude]" type="quantitative" />
+      <column datatype="real" name="[lon]" role="measure" semantic-role="[Geographical].[Longitude]" type="quantitative" />
+      <column datatype="integer" name="[hour]" role="measure" type="quantitative" />
+      <column datatype="string" name="[band]" role="dimension" type="nominal" />
+      <column datatype="string" name="[freq_class]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[n_headways]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[n_sched_headways]" role="measure" type="quantitative" />
+      <column datatype="real" name="[sum_h_sched]" role="measure" type="quantitative" />
+      <column datatype="real" name="[sum_h_sched_sq]" role="measure" type="quantitative" />
+      <column datatype="real" name="[sum_h_obs]" role="measure" type="quantitative" />
+      <column datatype="real" name="[sum_h_obs_sq]" role="measure" type="quantitative" />
+      <column datatype="real" name="[coverage]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[n_bunched]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[n_gapped]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[otp_n]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[otp_on_time]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[otp_early]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[otp_late]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Latitude (generated)]" role="measure" semantic-role="[Geographical].[Latitude]" type="quantitative" user:auto-column="numbers" />
+      <column datatype="real" name="[Longitude (generated)]" role="measure" semantic-role="[Geographical].[Longitude]" type="quantitative" user:auto-column="numbers" />
+      <column caption="SWT" datatype="real" name="[Calculation_807220099115506]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([sum_h_sched_sq]) / (2 * SUM([sum_h_sched]))" />
+      </column>
+      <column caption="AWT" datatype="real" name="[Calculation_253626848037128]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([sum_h_obs_sq]) / (2 * SUM([sum_h_obs]))" />
+      </column>
+      <column caption="EWT" datatype="real" name="[Calculation_410572729162616]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([sum_h_obs_sq]) / (2 * SUM([sum_h_obs])) - SUM([sum_h_sched_sq]) / (2 * SUM([sum_h_sched]))" />
+      </column>
+      <column caption="Bunched Share" datatype="real" name="[Calculation_052074159447905]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF SUM([n_headways]) &gt; 0 THEN SUM([n_bunched]) / SUM([n_headways]) END" />
+      </column>
+      <column caption="OTP" datatype="real" name="[Calculation_650303913541029]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF SUM([otp_n]) &gt; 0 THEN SUM([otp_on_time]) / SUM([otp_n]) END" />
+      </column>
+      <column caption="Early Share" datatype="real" name="[Calculation_050965521176386]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF SUM([otp_n]) &gt; 0 THEN SUM([otp_early]) / SUM([otp_n]) END" />
+      </column>
+    </datasource>
+    <datasource caption="route_band" inline="true" name="federated.route_band" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="data" name="textscan.route_band">
+            <connection class="textscan" directory="data" filename="route_band.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.route_band" name="route_band.csv" table="[route_band#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="route" ordinal="0" />
+            <column datatype="string" name="direction" ordinal="1" />
+            <column datatype="string" name="band" ordinal="2" />
+            <column datatype="string" name="freq_class" ordinal="3" />
+            <column datatype="integer" name="n_headways" ordinal="4" />
+            <column datatype="integer" name="n_sched_headways" ordinal="5" />
+            <column datatype="real" name="sum_h_sched" ordinal="6" />
+            <column datatype="real" name="sum_h_sched_sq" ordinal="7" />
+            <column datatype="real" name="sum_h_obs" ordinal="8" />
+            <column datatype="real" name="sum_h_obs_sq" ordinal="9" />
+            <column datatype="integer" name="n_bunched" ordinal="10" />
+            <column datatype="integer" name="n_gapped" ordinal="11" />
+            <column datatype="integer" name="otp_n" ordinal="12" />
+            <column datatype="integer" name="otp_on_time" ordinal="13" />
+            <column datatype="integer" name="otp_early" ordinal="14" />
+            <column datatype="integer" name="otp_late" ordinal="15" />
+            <column datatype="real" name="coverage" ordinal="16" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[route]" role="dimension" type="nominal" />
+      <column datatype="string" name="[direction]" role="dimension" type="nominal" />
+      <column datatype="string" name="[band]" role="dimension" type="nominal" />
+      <column datatype="string" name="[freq_class]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[n_headways]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[n_sched_headways]" role="measure" type="quantitative" />
+      <column datatype="real" name="[sum_h_sched]" role="measure" type="quantitative" />
+      <column datatype="real" name="[sum_h_sched_sq]" role="measure" type="quantitative" />
+      <column datatype="real" name="[sum_h_obs]" role="measure" type="quantitative" />
+      <column datatype="real" name="[sum_h_obs_sq]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[n_bunched]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[n_gapped]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[otp_n]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[otp_on_time]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[otp_early]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[otp_late]" role="measure" type="quantitative" />
+      <column datatype="real" name="[coverage]" role="measure" type="quantitative" />
+      <column caption="SWT" datatype="real" name="[Calculation_807220099115506]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([sum_h_sched_sq]) / (2 * SUM([sum_h_sched]))" />
+      </column>
+      <column caption="AWT" datatype="real" name="[Calculation_253626848037128]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([sum_h_obs_sq]) / (2 * SUM([sum_h_obs]))" />
+      </column>
+      <column caption="EWT" datatype="real" name="[Calculation_410572729162616]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="SUM([sum_h_obs_sq]) / (2 * SUM([sum_h_obs])) - SUM([sum_h_sched_sq]) / (2 * SUM([sum_h_sched]))" />
+      </column>
+      <column caption="Bunched Share" datatype="real" name="[Calculation_052074159447905]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF SUM([n_headways]) &gt; 0 THEN SUM([n_bunched]) / SUM([n_headways]) END" />
+      </column>
+      <column caption="OTP" datatype="real" name="[Calculation_650303913541029]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF SUM([otp_n]) &gt; 0 THEN SUM([otp_on_time]) / SUM([otp_n]) END" />
+      </column>
+      <column caption="Early Share" datatype="real" name="[Calculation_050965521176386]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="IF SUM([otp_n]) &gt; 0 THEN SUM([otp_early]) / SUM([otp_n]) END" />
+      </column>
+    </datasource>
+    <datasource caption="onset" inline="true" name="federated.onset" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="data" name="textscan.onset">
+            <connection class="textscan" directory="data" filename="onset.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.onset" name="onset.csv" table="[onset#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="route" ordinal="0" />
+            <column datatype="string" name="direction" ordinal="1" />
+            <column datatype="string" name="band" ordinal="2" />
+            <column datatype="integer" name="onset_found" ordinal="3" />
+            <column datatype="integer" name="breakpoint_seq" ordinal="4" />
+            <column datatype="string" name="stop_id" ordinal="5" />
+            <column datatype="real" name="lat" ordinal="6" />
+            <column datatype="real" name="lon" ordinal="7" />
+            <column datatype="real" name="slope_before" ordinal="8" />
+            <column datatype="real" name="slope_after" ordinal="9" />
+            <column datatype="real" name="rss_reduction" ordinal="10" />
+            <column datatype="integer" name="n_stops" ordinal="11" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[route]" role="dimension" type="nominal" />
+      <column datatype="string" name="[direction]" role="dimension" type="nominal" />
+      <column datatype="string" name="[band]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[onset_found]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[breakpoint_seq]" role="measure" type="quantitative" />
+      <column datatype="string" name="[stop_id]" role="dimension" type="nominal" />
+      <column datatype="real" name="[lat]" role="measure" semantic-role="[Geographical].[Latitude]" type="quantitative" />
+      <column datatype="real" name="[lon]" role="measure" semantic-role="[Geographical].[Longitude]" type="quantitative" />
+      <column datatype="real" name="[slope_before]" role="measure" type="quantitative" />
+      <column datatype="real" name="[slope_after]" role="measure" type="quantitative" />
+      <column datatype="real" name="[rss_reduction]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[n_stops]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Latitude (generated)]" role="measure" semantic-role="[Geographical].[Latitude]" type="quantitative" user:auto-column="numbers" />
+      <column datatype="real" name="[Longitude (generated)]" role="measure" semantic-role="[Geographical].[Longitude]" type="quantitative" user:auto-column="numbers" />
+    </datasource>
+    <datasource caption="marey" inline="true" name="federated.marey" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="data" name="textscan.marey">
+            <connection class="textscan" directory="data" filename="marey.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.marey" name="marey.csv" table="[marey#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="trip_id" ordinal="0" />
+            <column datatype="string" name="vehicle_id" ordinal="1" />
+            <column datatype="integer" name="stop_seq" ordinal="2" />
+            <column datatype="integer" name="cum_dist_m" ordinal="3" />
+            <column datatype="integer" name="observed_dep" ordinal="4" />
+            <column datatype="integer" name="scheduled_dep" ordinal="5" />
+            <column datatype="integer" name="interpolated" ordinal="6" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[trip_id]" role="dimension" type="nominal" />
+      <column datatype="string" name="[vehicle_id]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[stop_seq]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[cum_dist_m]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[observed_dep]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[scheduled_dep]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[interpolated]" role="measure" type="quantitative" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Marey Diagram">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="marey" name="federated.marey" />
+          </datasources>
+          <datasource-dependencies datasource="federated.marey">
+            <column datatype="integer" name="[observed_dep]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[cum_dist_m]" role="measure" type="quantitative" />
+            <column datatype="integer" name="[stop_seq]" role="measure" type="quantitative" />
+            <column datatype="string" name="[trip_id]" role="dimension" type="nominal" />
+            <column-instance column="[observed_dep]" derivation="None" name="[none:observed_dep:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[cum_dist_m]" derivation="None" name="[none:cum_dist_m:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[stop_seq]" derivation="None" name="[none:stop_seq:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[trip_id]" derivation="None" name="[none:trip_id:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <path column="[federated.marey].[none:stop_seq:qk]" />
+              <lod column="[federated.marey].[none:trip_id:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.marey].[none:cum_dist_m:qk]</rows>
+        <cols>[federated.marey].[none:observed_dep:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="EWT by Stop">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="stop_hour" name="federated.stop_hour" />
+          </datasources>
+          <datasource-dependencies datasource="federated.stop_hour">
+            <column datatype="integer" name="[stop_seq]" role="measure" type="quantitative" />
+            <column caption="EWT" datatype="real" name="[Calculation_410572729162616]" role="measure" type="quantitative" />
+            <column datatype="string" name="[route]" role="dimension" type="nominal" />
+            <column datatype="string" name="[direction]" role="dimension" type="nominal" />
+            <column datatype="string" name="[band]" role="dimension" type="nominal" />
+            <column datatype="string" name="[freq_class]" role="dimension" type="nominal" />
+            <column-instance column="[stop_seq]" derivation="None" name="[none:stop_seq:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_410572729162616]" derivation="User" name="[usr:Calculation_410572729162616:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[route]" derivation="None" name="[none:route:nk]" pivot="key" type="nominal" />
+            <column-instance column="[direction]" derivation="None" name="[none:direction:nk]" pivot="key" type="nominal" />
+            <column-instance column="[band]" derivation="None" name="[none:band:nk]" pivot="key" type="nominal" />
+            <column-instance column="[freq_class]" derivation="None" name="[none:freq_class:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.stop_hour].[none:route:nk]">
+            <groupfilter function="member" level="[none:route:nk]" member="&quot;12&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <filter class="categorical" column="[federated.stop_hour].[none:direction:nk]">
+            <groupfilter function="member" level="[none:direction:nk]" member="&quot;outbound&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <filter class="categorical" column="[federated.stop_hour].[none:band:nk]">
+            <groupfilter function="member" level="[none:band:nk]" member="&quot;PM peak&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <filter class="categorical" column="[federated.stop_hour].[none:freq_class:nk]">
+            <groupfilter function="member" level="[none:freq_class:nk]" member="&quot;high&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings />
+          </pane>
+        </panes>
+        <rows>[federated.stop_hour].[usr:Calculation_410572729162616:qk]</rows>
+        <cols>[federated.stop_hour].[none:stop_seq:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="OTP against EWT by Route">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="route_band" name="federated.route_band" />
+          </datasources>
+          <datasource-dependencies datasource="federated.route_band">
+            <column caption="OTP" datatype="real" name="[Calculation_650303913541029]" role="measure" type="quantitative" />
+            <column caption="EWT" datatype="real" name="[Calculation_410572729162616]" role="measure" type="quantitative" />
+            <column datatype="string" name="[route]" role="dimension" type="nominal" />
+            <column datatype="string" name="[direction]" role="dimension" type="nominal" />
+            <column datatype="string" name="[band]" role="dimension" type="nominal" />
+            <column datatype="string" name="[freq_class]" role="dimension" type="nominal" />
+            <column-instance column="[Calculation_650303913541029]" derivation="User" name="[usr:Calculation_650303913541029:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_410572729162616]" derivation="User" name="[usr:Calculation_410572729162616:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[route]" derivation="None" name="[none:route:nk]" pivot="key" type="nominal" />
+            <column-instance column="[direction]" derivation="None" name="[none:direction:nk]" pivot="key" type="nominal" />
+            <column-instance column="[band]" derivation="None" name="[none:band:nk]" pivot="key" type="nominal" />
+            <column-instance column="[freq_class]" derivation="None" name="[none:freq_class:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.route_band].[none:band:nk]">
+            <groupfilter function="member" level="[none:band:nk]" member="&quot;PM peak&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <filter class="categorical" column="[federated.route_band].[none:freq_class:nk]">
+            <groupfilter function="member" level="[none:freq_class:nk]" member="&quot;high&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <lod column="[federated.route_band].[none:route:nk]" />
+              <lod column="[federated.route_band].[none:direction:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.route_band].[usr:Calculation_410572729162616:qk]</rows>
+        <cols>[federated.route_band].[usr:Calculation_650303913541029:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Onset Map">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="onset" name="federated.onset" />
+          </datasources>
+          <datasource-dependencies datasource="federated.onset">
+            <column datatype="real" name="[Longitude (generated)]" role="measure" semantic-role="[Geographical].[Longitude]" type="quantitative" user:auto-column="numbers" />
+            <column datatype="real" name="[Latitude (generated)]" role="measure" semantic-role="[Geographical].[Latitude]" type="quantitative" user:auto-column="numbers" />
+            <column datatype="string" name="[route]" role="dimension" type="nominal" />
+            <column datatype="string" name="[band]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[onset_found]" role="measure" type="quantitative" />
+            <column-instance column="[route]" derivation="None" name="[none:route:nk]" pivot="key" type="nominal" />
+            <column-instance column="[band]" derivation="None" name="[none:band:nk]" pivot="key" type="nominal" />
+            <column-instance column="[onset_found]" derivation="None" name="[none:onset_found:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[federated.onset].[none:onset_found:qk]">
+            <groupfilter function="member" level="[none:onset_found:qk]" member="1" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <lod column="[federated.onset].[none:route:nk]" />
+              <color column="[federated.onset].[none:band:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.onset].[Latitude (generated)]</rows>
+        <cols>[federated.onset].[Longitude (generated)]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Headway Dashboard">
+      <style />
+      <size maxheight="900" maxwidth="1400" minheight="900" minwidth="1400" />
+      <zones>
+        <zone h="100000" id="1" type-v2="layout-basic" w="100000" x="0" y="0">
+          <zone h="50000" id="2" name="Marey Diagram" w="50000" x="0" y="0" />
+          <zone h="50000" id="3" name="EWT by Stop" w="50000" x="50000" y="0" />
+          <zone h="50000" id="4" name="OTP against EWT by Route" w="50000" x="0" y="50000" />
+          <zone h="50000" id="5" name="Onset Map" w="50000" x="50000" y="50000" />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class="worksheet" name="Marey Diagram">
+      <cards />
+    </window>
+    <window class="worksheet" name="EWT by Stop">
+      <cards />
+    </window>
+    <window class="worksheet" name="OTP against EWT by Route">
+      <cards />
+    </window>
+    <window class="worksheet" name="Onset Map">
+      <cards />
+    </window>
+    <window class="dashboard" name="Headway Dashboard">
+      <cards />
+    </window>
+  </windows>
+</workbook>
